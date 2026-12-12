@@ -1,0 +1,23 @@
+# Streamlit app only (the MCP server is deployed separately)
+streamlit>=1.50
+python-dotenv>=1.0
+pydantic-settings>=2.5
+pandas>=2.2
+# LLM + orchestration
+langchain>=1.5
+langchain-openai>=1.8
+langgraph>=1.2
+langgraph-checkpoint-postgres>=2.0
+langchain-text-splitters>=0.3
+# Vector store
+pinecone>=7.0
+langchain-pinecone>=0.2
+# Loaders
+pypdf>=5.0
+docx2txt>=0.8
+# Neon (Postgres)
+psycopg[binary,pool]>=3.2
+# Auth
+argon2-cffi>=23.1
+pyjwt>=2.9
+cryptography>=43.0
