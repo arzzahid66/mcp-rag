@@ -2,11 +2,9 @@
 
 Login / sign-up gate first; after login, a multi-page app (Chat, Prompts, Evaluation, Account).
 """
-import html
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).parent / ".env")
@@ -78,13 +76,13 @@ def oauth_consent(user: dict) -> None:
     st.write(f"**{req['client_name']}** wants to use your account **{user['email']}**: read and upload "
              "your documents, chat with them, manage prompts and run evaluations.")
     st.caption("You can disconnect any time by revoking its `OAuth:` key on the Account page.")
-    # A component iframe may navigate the whole tab on a click, which a normal Streamlit link cannot.
-    btn = ("display:inline-block;padding:.6rem 1.4rem;margin-right:.6rem;border-radius:.5rem;"
-           "font:600 1rem system-ui,sans-serif;text-decoration:none;")
-    components.html(
-        f'<a href="{html.escape(allow)}" target="_top" style="{btn}background:#ff4b4b;color:#fff">Allow</a>'
-        f'<a href="{html.escape(deny)}" target="_top" style="{btn}border:1px solid #ccc;color:#333">Cancel</a>',
-        height=60)
+    # Streamlit Cloud runs the app inside an iframe that may not navigate the whole tab, so the
+    # buttons open a new tab (always allowed); that tab goes to the MCP server and on to Claude.
+    c1, c2, _ = st.columns([1, 1, 4])
+    c1.link_button("Allow", allow, type="primary", width="stretch")
+    c2.link_button("Cancel", deny, width="stretch")
+    st.info("After you click **Allow**, Claude opens in a new tab and finishes connecting. "
+            "You can close this tab then.")
 
 
 if "mcp_auth" in st.query_params:  # keep it across the login rerun
