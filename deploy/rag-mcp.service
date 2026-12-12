@@ -1,0 +1,25 @@
+[Unit]
+Description=rag-chatbot MCP server (RAG + evals)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/rag-mcp
+# Secrets (OPENAI_API_KEY, DATABASE_URL, APP_SECRET_KEY) come from /home/ubuntu/rag-mcp/.env.
+# These lines win over .env (env vars take precedence):
+Environment=MCP_TRANSPORT=streamable-http
+Environment=HOST=127.0.0.1
+Environment=PORT=8001
+Environment=PUBLIC_URL=https://rag.54-91-102-101.sslip.io
+# OAuth (claude.ai connectors): where /authorize sends people to log in
+Environment=STREAMLIT_URL=https://mcp-rag-gutteg.streamlit.app
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ubuntu/rag-mcp/.venv/bin/python /home/ubuntu/rag-mcp/mcp_server.py
+Restart=always
+RestartSec=5
+# Small box (1 GB RAM): keep this service from starving the other MCP server.
+MemoryMax=500M
+
+[Install]
+WantedBy=multi-user.target

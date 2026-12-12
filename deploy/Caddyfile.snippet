@@ -1,0 +1,8 @@
+# Appended to /etc/caddy/Caddyfile. Caddy gets a TLS certificate for this hostname automatically.
+rag.54-91-102-101.sslip.io {
+    reverse_proxy 127.0.0.1:8001 {
+        # The MCP SDK only accepts localhost Host headers when bound to 127.0.0.1 (DNS-rebinding protection)
+        header_up Host 127.0.0.1:8001
+        flush_interval -1
+    }
+}
